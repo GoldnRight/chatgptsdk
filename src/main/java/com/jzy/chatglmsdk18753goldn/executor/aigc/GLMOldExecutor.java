@@ -1,8 +1,9 @@
 package com.jzy.chatglmsdk18753goldn.executor.aigc;
 
 import com.jzy.chatglmsdk18753goldn.IOpenAiApi;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.EventType;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.*;
 import com.jzy.chatglmsdk18753goldn.executor.Executor;
-import com.jzy.chatglmsdk18753goldn.model.*;
 import com.jzy.chatglmsdk18753goldn.session.Configuration;
 import com.alibaba.fastjson.JSON;
 import okhttp3.*;

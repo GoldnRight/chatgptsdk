@@ -1,7 +1,7 @@
 package com.jzy.chatglmsdk18753goldn.test;
 
-import com.jzy.chatglmsdk18753goldn.model.ChatCompletionResponse;
-import com.jzy.chatglmsdk18753goldn.model.ImageCompletionResponse;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ChatCompletionResponse;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ImageCompletionResponse;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;

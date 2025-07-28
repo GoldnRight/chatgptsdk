@@ -4,7 +4,7 @@ import com.jzy.chatglmsdk18753goldn.IOpenAiApi;
 import com.jzy.chatglmsdk18753goldn.executor.Executor;
 import com.jzy.chatglmsdk18753goldn.executor.aigc.GLMExecutor;
 import com.jzy.chatglmsdk18753goldn.executor.aigc.GLMOldExecutor;
-import com.jzy.chatglmsdk18753goldn.model.Model;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.Model;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;

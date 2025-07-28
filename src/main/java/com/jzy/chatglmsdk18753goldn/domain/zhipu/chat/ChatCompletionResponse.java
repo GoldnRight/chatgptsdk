@@ -1,4 +1,4 @@
-package com.jzy.chatglmsdk18753goldn.model;
+package com.jzy.chatglmsdk18753goldn.domain.zhipu.chat;
 
 import com.alibaba.fastjson2.JSON;
 import com.fasterxml.jackson.annotation.JsonProperty;

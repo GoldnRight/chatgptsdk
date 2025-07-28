@@ -1,10 +1,11 @@
-package com.jzy.chatglmsdk18753goldn.model;
+package com.jzy.chatglmsdk18753goldn.domain.zhipu.chat;
 
 import com.alibaba.fastjson.JSON;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.Model;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 

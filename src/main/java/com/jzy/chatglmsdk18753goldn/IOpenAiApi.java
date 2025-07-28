@@ -1,6 +1,6 @@
 package com.jzy.chatglmsdk18753goldn;
 
-import com.jzy.chatglmsdk18753goldn.model.*;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.*;
 import io.reactivex.Single;
 import retrofit2.http.Body;
 import retrofit2.http.POST;

@@ -1,7 +1,11 @@
 package com.jzy.chatglmsdk18753goldn.session.defaults;
 
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.Model;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ChatCompletionRequest;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ChatCompletionSyncResponse;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ImageCompletionRequest;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ImageCompletionResponse;
 import com.jzy.chatglmsdk18753goldn.executor.Executor;
-import com.jzy.chatglmsdk18753goldn.model.*;
 import com.jzy.chatglmsdk18753goldn.session.Configuration;
 import com.jzy.chatglmsdk18753goldn.session.OpenAiSession;
 import lombok.extern.slf4j.Slf4j;

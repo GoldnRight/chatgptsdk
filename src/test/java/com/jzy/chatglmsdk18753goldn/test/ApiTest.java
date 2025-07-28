@@ -1,6 +1,9 @@
 package com.jzy.chatglmsdk18753goldn.test;
 
-import com.jzy.chatglmsdk18753goldn.model.*;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.EventType;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.Model;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.Role;
+import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.*;
 import com.jzy.chatglmsdk18753goldn.session.Configuration;
 import com.jzy.chatglmsdk18753goldn.session.OpenAiSession;
 import com.jzy.chatglmsdk18753goldn.session.OpenAiSessionFactory;
