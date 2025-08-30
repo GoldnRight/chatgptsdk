@@ -78,7 +78,7 @@ public class ApiTest {
             {
                 add(ChatCompletionRequest.Prompt.builder()
                         .role(Role.user.getCode())
-                        .content("小傅哥的是谁")
+                        .content("Java是什么")
                         .build());
             }
         });
@@ -143,7 +143,7 @@ public class ApiTest {
             {
                 add(ChatCompletionRequest.Prompt.builder()
                         .role(Role.user.getCode())
-                        .content("小傅哥的是谁")
+                        .content("Java是什么")
                         .build());
             }
         });
