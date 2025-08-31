@@ -15,10 +15,7 @@ import okhttp3.sse.EventSources;
 import java.util.HashMap;
 
 /**
- * @author 小傅哥，微信：fustack
  * @description 配置文件
- * @github https://github.com/fuzhengwei/chatglm-sdk-java
- * @Copyright 公众号：bugstack虫洞栈 | 博客：https://bugstack.cn - 沉淀、分享、成长，让自己和他人都能有所收获！
  */
 @Slf4j
 @NoArgsConstructor
@@ -107,6 +104,9 @@ public class Configuration {
         this.executorGroup.put(Model.GLM_4_Flash, glmExecutor);
         this.executorGroup.put(Model.GLM_4_AllTools, glmExecutor);
         this.executorGroup.put(Model.COGVIEW_3, glmExecutor);
+        this.executorGroup.put(Model.GLM_Z1_AIR, glmExecutor);
+        this.executorGroup.put(Model.GLM_Z1_FLASH, glmExecutor);
+        this.executorGroup.put(Model.GLM_45_FLASH, glmExecutor);
         return this.executorGroup;
     }
 

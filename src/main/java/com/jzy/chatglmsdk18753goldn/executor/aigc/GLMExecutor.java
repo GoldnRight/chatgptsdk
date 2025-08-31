@@ -154,7 +154,12 @@ public class GLMExecutor implements Executor, ResultHandler {
                 if ("[DONE]".equals(data)) {
                     return;
                 }
-                ChatCompletionResponse response = JSON.parseObject(data, ChatCompletionResponse.class);
+                ChatCompletionResponse response = null;
+                try {
+                    response = JSON.parseObject(data, ChatCompletionResponse.class);
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
                 if (response.getChoices() != null && 1 == response.getChoices().size() && "stop".equals(response.getChoices().get(0).getFinishReason())) {
                     eventSourceListener.onEvent(eventSource, id, EventType.finish.getCode(), data);
                     return;

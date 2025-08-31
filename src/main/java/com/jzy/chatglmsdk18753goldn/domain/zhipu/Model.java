@@ -45,7 +45,7 @@ public enum Model {
     /**
      * 智谱AI 最新模型
      */
-    GLM_45_FLASH("glm-4.5","在确保强大推理能力、稳定代码生成和多工具协同处理能力的同时，具备显著的运行速度优势"),
+    GLM_45_FLASH("glm-4.5-flash","在确保强大推理能力、稳定代码生成和多工具协同处理能力的同时，具备显著的运行速度优势"),
     GLM_Z1_AIR("glm-z1-air","数理推理能力显著增强，适合高频调用场景"),
     GLM_Z1_FLASH("glm-z1-flash","数学逻辑推理、长文档处理、代码生成等场景表现十分出色")
     ;
@@ -55,5 +55,9 @@ public enum Model {
 
     public static boolean isOldModel(Model model) {
         return CHATGLM_6B_SSE.equals(model) || CHATGLM_LITE.equals(model) || CHATGLM_LITE_32K.equals(model) || CHATGLM_STD.equals(model) || CHATGLM_PRO.equals(model) || CHATGLM_TURBO.equals(model);
+    }
+
+    public static boolean isNewModel(Model model) {
+        return GLM_45_FLASH.equals(model);
     }
 }

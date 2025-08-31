@@ -6,9 +6,6 @@ import java.util.List;
 
 /**
  * 同步调用响应
- *
- * @author max
- * @date 2023/12/14 15:41
  */
 @Data
 public class ChatCompletionSyncResponse {

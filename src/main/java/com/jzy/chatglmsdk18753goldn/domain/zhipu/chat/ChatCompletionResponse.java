@@ -10,10 +10,7 @@ import lombok.NoArgsConstructor;
 import java.util.List;
 
 /**
- * @author 小傅哥，微信：fustack
  * @description 返回结果
- * @github https://github.com/fuzhengwei/chatglm-sdk-java
- * @Copyright 公众号：bugstack虫洞栈 | 博客：https://bugstack.cn - 沉淀、分享、成长，让自己和他人都能有所收获！
  */
 @Data
 public class ChatCompletionResponse {
@@ -39,7 +36,15 @@ public class ChatCompletionResponse {
             if (null == this.data) {
                 this.data = "";
             }
-            this.data = this.data.concat(choice.getDelta().getContent());
+            // 添加对 reasoning_content 的支持
+            if (choice.getDelta() != null) {
+                if (choice.getDelta().getContent() != null) {
+                    this.data = this.data.concat(choice.getDelta().getContent());
+                }
+                if (choice.getDelta().getReasoningContent() != null) {
+                    this.data = this.data.concat(choice.getDelta().getReasoningContent());
+                }
+            }
         }
     }
 
@@ -63,6 +68,8 @@ public class ChatCompletionResponse {
     public static class Delta {
         private String role;
         private String content;
+        @JsonProperty("reasoning_content")
+        private String reasoningContent;
     }
 
     @Data

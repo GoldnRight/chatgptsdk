@@ -14,10 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * @author 小傅哥，微信：fustack
  * @description 请求参数
- * @github https://github.com/fuzhengwei/chatglm-sdk-java
- * @Copyright 公众号：bugstack虫洞栈 | 博客：https://bugstack.cn - 沉淀、分享、成长，让自己和他人都能有所收获！
  */
 @Data
 @Slf4j
@@ -44,7 +41,7 @@ public class ChatCompletionRequest {
      * 请求ID
      */
     @JsonProperty("request_id")
-    private String requestId = String.format("xfg-%d", System.currentTimeMillis());
+    private String requestId = String.format("goldn-%d", System.currentTimeMillis());
     /**
      * do_sample 为 true 时启用采样策略，do_sample 为 false 时采样策略 temperature、top_p 将不生效
      * 24年1月发布的 GLM_3_5_TURBO、GLM_4 模型时新增
@@ -69,9 +66,10 @@ public class ChatCompletionRequest {
     /**
      * 模型输出最大tokens
      * 24年1月发布的 GLM_3_5_TURBO、GLM_4 模型时新增
+     * GLM-4.5支持更大
      */
     @JsonProperty("max_tokens")
-    private Integer maxTokens = 1024;
+    private Integer maxTokens = 4096;
     /**
      * 模型在遇到stop所制定的字符时将停止生成，目前仅支持单个停止词，格式为["stop_word1"]
      * 24年1月发布的 GLM_3_5_TURBO、GLM_4 模型时新增
@@ -250,10 +248,56 @@ public class ChatCompletionRequest {
 
     }
 
+    /**
+     * 模型思考  GLM-4.5加入
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Think {
+        private String type;
+
+        public static Think enabled() {
+            return Think.builder().type("enabled").build();
+        }
+
+        public static Think disabled() {
+            return Think.builder().type("disabled").build();
+        }
+    }
+
     @Override
     public String toString() {
         try {
-            // 24年1月发布新模型后调整
+            // 25年发布新模型后调整
+            if(Model.isNewModel(this.model)){
+                Map<String, Object> paramsMap = new HashMap<>();
+                if (null != this.requestId) {
+                    paramsMap.put("request_id", this.requestId);
+                }
+                if (null != this.doSample) {
+                    paramsMap.put("do_sample", this.doSample);
+                }
+                if (null != this.stop && this.stop.size() > 0) {
+                    paramsMap.put("stop", this.stop);
+                }
+                if (null != this.tools && this.tools.size() > 0) {
+                    paramsMap.put("tools", this.tools);
+                    paramsMap.put("tool_choice", this.toolChoice);
+                }
+                if (null == this.messages && null == this.prompt) {
+                    throw new RuntimeException("One of messages or prompt must not be empty！");
+                }
+                paramsMap.put("stream", this.stream);
+                paramsMap.put("messages", this.messages != null ? this.messages : this.prompt);
+                paramsMap.put("model", this.model.getCode());
+                paramsMap.put("temperature", this.temperature);
+                paramsMap.put("max_tokens", this.maxTokens);
+                paramsMap.put("thinking", Think.enabled());
+                return new ObjectMapper().writeValueAsString(paramsMap);
+
+            }
             if (!Model.isOldModel(this.model)) {
                 Map<String, Object> paramsMap = new HashMap<>();
                 paramsMap.put("model", this.model.getCode());
