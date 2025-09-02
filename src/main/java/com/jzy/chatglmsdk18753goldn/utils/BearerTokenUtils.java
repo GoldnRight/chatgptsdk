@@ -33,7 +33,7 @@ public class BearerTokenUtils {
      * @param apiSecret apiKey的后半部分 828902ec516c45307619708d3e780ae1.w5eKiLvhnLP8MtIf 取 w5eKiLvhnLP8MtIf 使用
      * @return Token
      */
-    public static String getToken(String apiKey, String apiSecret) {
+    public static String getGLMToken(String apiKey, String apiSecret) {
         // 缓存Token
         String token = cache.getIfPresent(apiKey);
         if (null != token) return token;
@@ -49,6 +49,10 @@ public class BearerTokenUtils {
         token = JWT.create().withPayload(payload).withHeader(headerClaims).sign(algorithm);
         cache.put(apiKey, token);
         return token;
+    }
+
+    public static String getQwenToken(String apiSecretKey) {
+        return apiSecretKey;
     }
 
 }

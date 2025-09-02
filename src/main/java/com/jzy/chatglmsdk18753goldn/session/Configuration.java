@@ -2,9 +2,11 @@ package com.jzy.chatglmsdk18753goldn.session;
 
 import com.jzy.chatglmsdk18753goldn.IOpenAiApi;
 import com.jzy.chatglmsdk18753goldn.executor.Executor;
-import com.jzy.chatglmsdk18753goldn.executor.aigc.GLMExecutor;
-import com.jzy.chatglmsdk18753goldn.executor.aigc.GLMOldExecutor;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.Model;
+import com.jzy.chatglmsdk18753goldn.executor.aigc.deepseek.DeepSeekExcutor;
+import com.jzy.chatglmsdk18753goldn.executor.aigc.qwen.QwenExcutor;
+import com.jzy.chatglmsdk18753goldn.executor.aigc.GLM.GLMExecutor;
+import com.jzy.chatglmsdk18753goldn.model.Model;
+import com.jzy.chatglmsdk18753goldn.utils.BearerTokenUtils;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
@@ -22,28 +24,43 @@ import java.util.HashMap;
 @AllArgsConstructor
 public class Configuration {
 
-    // 智普Ai ChatGlM 请求地址
     @Getter
     @Setter
-    private String apiHost = "https://open.bigmodel.cn/";
+    private String apiHost;
 
-    // 智普Ai https://open.bigmodel.cn/usercenter/apikeys - apiSecretKey = {apiKey}.{apiSecret}
+    @Setter
+    @Getter
     private String apiSecretKey;
 
-    public void setApiSecretKey(String apiSecretKey) {
-        this.apiSecretKey = apiSecretKey;
-        String[] arrStr = apiSecretKey.split("\\.");
+    private String apiSecretKey_GLM;
+    public void setApiSecretKey_GLM(String apiSecretKey_GLM) {
+        this.apiSecretKey_GLM = apiSecretKey_GLM;
+        String[] arrStr = apiSecretKey_GLM.split("\\.");
         if (arrStr.length != 2) {
             throw new RuntimeException("invalid apiSecretKey");
         }
         this.apiKey = arrStr[0];
         this.apiSecret = arrStr[1];
+        this.token = BearerTokenUtils.getGLMToken(apiKey, apiSecret);
     }
+
+
+    private String apiSecretKey_Qwen;
+    public void setApiSecretKey_Qwen(String apiSecretKey_Qwen) {
+        this.token = BearerTokenUtils.getQwenToken(apiSecretKey_Qwen);
+    }
+
 
     @Getter
     private String apiKey;
     @Getter
     private String apiSecret;
+
+
+    @Getter
+    @Setter
+    private String token;
+
 
     // Api 服务
     @Setter
@@ -82,31 +99,21 @@ public class Configuration {
 
     public HashMap<Model, Executor> newExecutorGroup() {
         this.executorGroup = new HashMap<>();
-        // 旧版模型，兼容
-        Executor glmOldExecutor = new GLMOldExecutor(this);
-        this.executorGroup.put(Model.CHATGLM_6B_SSE, glmOldExecutor);
-        this.executorGroup.put(Model.CHATGLM_LITE, glmOldExecutor);
-        this.executorGroup.put(Model.CHATGLM_LITE_32K, glmOldExecutor);
-        this.executorGroup.put(Model.CHATGLM_STD, glmOldExecutor);
-        this.executorGroup.put(Model.CHATGLM_PRO, glmOldExecutor);
-        this.executorGroup.put(Model.CHATGLM_TURBO, glmOldExecutor);
-        // 新版模型，配置
+
+        // 智谱
         Executor glmExecutor = new GLMExecutor(this);
-        this.executorGroup.put(Model.GLM_3_5_TURBO, glmExecutor);
-        this.executorGroup.put(Model.GLM_4, glmExecutor);
-        this.executorGroup.put(Model.GLM_4V, glmExecutor);
-        this.executorGroup.put(Model.GLM_4_Plus, glmExecutor);
-        this.executorGroup.put(Model.GLM_4_0520, glmExecutor);
-        this.executorGroup.put(Model.GLM_4_Lng, glmExecutor);
-        this.executorGroup.put(Model.GLM_4_AirX, glmExecutor);
-        this.executorGroup.put(Model.GLM_4_Air, glmExecutor);
-        this.executorGroup.put(Model.GLM_4_FlashX, glmExecutor);
-        this.executorGroup.put(Model.GLM_4_Flash, glmExecutor);
-        this.executorGroup.put(Model.GLM_4_AllTools, glmExecutor);
-        this.executorGroup.put(Model.COGVIEW_3, glmExecutor);
         this.executorGroup.put(Model.GLM_Z1_AIR, glmExecutor);
         this.executorGroup.put(Model.GLM_Z1_FLASH, glmExecutor);
         this.executorGroup.put(Model.GLM_45_FLASH, glmExecutor);
+        this.executorGroup.put(Model.COGVIEW_3, glmExecutor);
+
+        // DeepSeek
+        Executor deepseekExecutor = new DeepSeekExcutor(this);
+        this.executorGroup.put(Model.DeepSeek_V3, deepseekExecutor);
+
+        // 通义千问
+        Executor qwenExecutor = new QwenExcutor(this);
+        this.executorGroup.put(Model.Qwen3_Coder_Plus, qwenExecutor);
         return this.executorGroup;
     }
 

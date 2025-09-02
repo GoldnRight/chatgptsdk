@@ -3,7 +3,7 @@ package com.jzy.chatglmsdk18753goldn.session.defaults;
 import com.jzy.chatglmsdk18753goldn.IOpenAiApi;
 import com.jzy.chatglmsdk18753goldn.executor.Executor;
 import com.jzy.chatglmsdk18753goldn.interceptor.OpenAiHTTPInterceptor;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.Model;
+import com.jzy.chatglmsdk18753goldn.model.Model;
 import com.jzy.chatglmsdk18753goldn.session.Configuration;
 import com.jzy.chatglmsdk18753goldn.session.OpenAiSession;
 import com.jzy.chatglmsdk18753goldn.session.OpenAiSessionFactory;

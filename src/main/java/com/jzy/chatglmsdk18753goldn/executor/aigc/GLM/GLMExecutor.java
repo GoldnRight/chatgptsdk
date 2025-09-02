@@ -1,8 +1,7 @@
-package com.jzy.chatglmsdk18753goldn.executor.aigc;
+package com.jzy.chatglmsdk18753goldn.executor.aigc.GLM;
 
 import com.jzy.chatglmsdk18753goldn.IOpenAiApi;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.EventType;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.*;
+import com.jzy.chatglmsdk18753goldn.model.*;
 import com.jzy.chatglmsdk18753goldn.executor.Executor;
 import com.jzy.chatglmsdk18753goldn.executor.result.ResultHandler;
 import com.jzy.chatglmsdk18753goldn.session.Configuration;
@@ -46,26 +45,26 @@ public class GLMExecutor implements Executor, ResultHandler {
     }
 
     @Override
-    public EventSource completions(ChatCompletionRequest chatCompletionRequest, EventSourceListener eventSourceListener) throws Exception {
+    public EventSource completions(ChatCompletionCommonRequest chatCompletionRequest, EventSourceListener eventSourceListener) throws Exception {
         // 构建请求信息
         Request request = new Request.Builder()
-                .url(configuration.getApiHost().concat(IOpenAiApi.v4))
+                .url(configuration.getApiHost().concat(IOpenAiApi.GLM_v4))
                 .post(RequestBody.create(MediaType.parse(Configuration.JSON_CONTENT_TYPE), chatCompletionRequest.toString()))
                 .build();
 
         // 返回事件结果
-        return factory.newEventSource(request, chatCompletionRequest.getIsCompatible() ? eventSourceListener(eventSourceListener) : eventSourceListener);
+        return factory.newEventSource(request, eventSourceListener(eventSourceListener));
     }
 
     @Override
-    public CompletableFuture<String> completions(ChatCompletionRequest chatCompletionRequest) throws InterruptedException {
+    public CompletableFuture<String> completions(ChatCompletionCommonRequest chatCompletionRequest) throws InterruptedException {
         // 用于执行异步任务并获取结果
         CompletableFuture<String> future = new CompletableFuture<>();
         StringBuffer dataBuffer = new StringBuffer();
 
         // 构建请求信息
         Request request = new Request.Builder()
-                .url(configuration.getApiHost().concat(IOpenAiApi.v4))
+                .url(configuration.getApiHost().concat(IOpenAiApi.GLM_v4))
                 .post(RequestBody.create(MediaType.parse("application/json;charset=utf-8"), chatCompletionRequest.toString()))
                 .build();
 
@@ -103,12 +102,12 @@ public class GLMExecutor implements Executor, ResultHandler {
     }
 
     @Override
-    public ChatCompletionSyncResponse completionsSync(ChatCompletionRequest chatCompletionRequest) throws Exception {
+    public ChatCompletionSyncResponse completionsSync(ChatCompletionCommonRequest chatCompletionRequest) throws Exception {
         // sync 同步请求，stream 为 false
         chatCompletionRequest.setStream(false);
         // 构建请求信息
         Request request = new Request.Builder()
-                .url(configuration.getApiHost().concat(IOpenAiApi.v4))
+                .url(configuration.getApiHost().concat(IOpenAiApi.GLM_v4))
                 .post(RequestBody.create(MediaType.parse(Configuration.JSON_CONTENT_TYPE), chatCompletionRequest.toString()))
                 .build();
         OkHttpClient okHttpClient = configuration.getOkHttpClient();

@@ -1,9 +1,6 @@
 package com.jzy.chatglmsdk18753goldn.test;
 
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.EventType;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.Model;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.Role;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.*;
+import com.jzy.chatglmsdk18753goldn.model.*;
 import com.jzy.chatglmsdk18753goldn.session.Configuration;
 import com.jzy.chatglmsdk18753goldn.session.OpenAiSession;
 import com.jzy.chatglmsdk18753goldn.session.OpenAiSessionFactory;
@@ -39,7 +36,7 @@ public class ApiTest {
         // 1. 配置文件
         Configuration configuration = new Configuration();
         configuration.setApiHost("https://open.bigmodel.cn/");
-        configuration.setApiSecretKey("bb70cc6355ef46cdb890e7b5359cf9c2.qD9j4XV15Dwa1kD8");
+        configuration.setApiSecretKey_GLM("bb70cc6355ef46cdb890e7b5359cf9c2.qD9j4XV15Dwa1kD8");
         configuration.setLevel(HttpLoggingInterceptor.Level.BODY);
         // 2. 会话工厂
         OpenAiSessionFactory factory = new DefaultOpenAiSessionFactory(configuration);
@@ -57,26 +54,24 @@ public class ApiTest {
         CountDownLatch countDownLatch = new CountDownLatch(1);
 
         // 入参；模型、请求信息
-        ChatCompletionRequest request = new ChatCompletionRequest();
-        request.setModel(Model.GLM_3_5_TURBO); // chatGLM_6b_SSE、chatglm_lite、chatglm_lite_32k、chatglm_std、chatglm_pro
-        request.setIncremental(false);
-        request.setIsCompatible(true); // 是否对返回结果数据做兼容，24年1月发布的 GLM_3_5_TURBO、GLM_4 模型，与之前的模型在返回结果上有差异。开启 true 可以做兼容。
+        ChatCompletionCommonRequest request = new ChatCompletionCommonRequest();
+        request.setModel(Model.GLM_Z1_FLASH); // chatGLM_6b_SSE、chatglm_lite、chatglm_lite_32k、chatglm_std、chatglm_pro// 是否对返回结果数据做兼容，24年1月发布的 GLM_3_5_TURBO、GLM_4 模型，与之前的模型在返回结果上有差异。开启 true 可以做兼容。
         // 24年1月发布的 glm-3-turbo、glm-4 支持函数、知识库、联网功能
-        request.setTools(new ArrayList<ChatCompletionRequest.Tool>() {
+        request.setTools(new ArrayList<ChatCompletionCommonRequest.Tool>() {
             private static final long serialVersionUID = -7988151926241837899L;
 
             {
-                add(ChatCompletionRequest.Tool.builder()
-                        .type(ChatCompletionRequest.Tool.Type.web_search)
-                        .webSearch(ChatCompletionRequest.Tool.WebSearch.builder().enable(true).searchQuery("小傅哥").build())
+                add(ChatCompletionCommonRequest.Tool.builder()
+                        .type(ChatCompletionCommonRequest.Tool.Type.web_search)
+                        .webSearch(ChatCompletionCommonRequest.Tool.WebSearch.builder().enable(true).searchQuery("小傅哥").build())
                         .build());
             }
         });
-        request.setPrompt(new ArrayList<ChatCompletionRequest.Prompt>() {
+        request.setMessages(new ArrayList<ChatCompletionCommonRequest.Prompt>() {
             private static final long serialVersionUID = -7988151926241837899L;
 
             {
-                add(ChatCompletionRequest.Prompt.builder()
+                add(ChatCompletionCommonRequest.Prompt.builder()
                         .role(Role.user.getCode())
                         .content("Java是什么")
                         .build());
@@ -123,25 +118,24 @@ public class ApiTest {
         CountDownLatch countDownLatch = new CountDownLatch(1);
 
         // 入参；模型、请求信息
-        ChatCompletionRequest request = new ChatCompletionRequest();
-        request.setModel(Model.GLM_4V); // GLM_3_5_TURBO、GLM_4
-        request.setIsCompatible(false);
+        ChatCompletionCommonRequest request = new ChatCompletionCommonRequest();
+        request.setModel(Model.GLM_45_FLASH); // GLM_3_5_TURBO、GLM_4
         // 24年1月发布的 glm-3-turbo、glm-4 支持函数、知识库、联网功能
-        request.setTools(new ArrayList<ChatCompletionRequest.Tool>() {
+        request.setTools(new ArrayList<ChatCompletionCommonRequest.Tool>() {
             private static final long serialVersionUID = -7988151926241837899L;
 
             {
-                add(ChatCompletionRequest.Tool.builder()
-                        .type(ChatCompletionRequest.Tool.Type.web_search)
-                        .webSearch(ChatCompletionRequest.Tool.WebSearch.builder().enable(true).searchQuery("小傅哥").build())
+                add(ChatCompletionCommonRequest.Tool.builder()
+                        .type(ChatCompletionCommonRequest.Tool.Type.web_search)
+                        .webSearch(ChatCompletionCommonRequest.Tool.WebSearch.builder().enable(true).searchQuery("小傅哥").build())
                         .build());
             }
         });
-        request.setMessages(new ArrayList<ChatCompletionRequest.Prompt>() {
+        request.setMessages(new ArrayList<ChatCompletionCommonRequest.Prompt>() {
             private static final long serialVersionUID = -7988151926241837899L;
 
             {
-                add(ChatCompletionRequest.Prompt.builder()
+                add(ChatCompletionCommonRequest.Prompt.builder()
                         .role(Role.user.getCode())
                         .content("Java是什么")
                         .build());
@@ -182,16 +176,16 @@ public class ApiTest {
     public void test_completions_4() throws Exception {
         CountDownLatch countDownLatch = new CountDownLatch(1);
         // 入参；模型、请求信息
-        ChatCompletionRequest request = new ChatCompletionRequest();
-        request.setModel(Model.GLM_4_Flash); // GLM_4_Flash 等模型校验
+        ChatCompletionCommonRequest request = new ChatCompletionCommonRequest();
+        request.setModel(Model.GLM_45_FLASH); // GLM_4_Flash 等模型校验
         request.setStream(true);
 
-        request.setMessages(new ArrayList<ChatCompletionRequest.Prompt>() {
+        request.setMessages(new ArrayList<ChatCompletionCommonRequest.Prompt>() {
             private static final long serialVersionUID = -7988151926241837899L;
 
             {
                 // content 字符串格式
-                add(ChatCompletionRequest.Prompt.builder()
+                add(ChatCompletionCommonRequest.Prompt.builder()
                         .role(Role.user.getCode())
                         .content("1+1")
                         .build());
@@ -237,10 +231,10 @@ public class ApiTest {
     public void test_completions_4v() throws Exception {
         CountDownLatch countDownLatch = new CountDownLatch(1);
         // 入参；模型、请求信息
-        ChatCompletionRequest request = new ChatCompletionRequest();
-        request.setModel(Model.GLM_4V); // GLM_3_5_TURBO、GLM_4
+        ChatCompletionCommonRequest request = new ChatCompletionCommonRequest();
+        request.setModel(Model.GLM_45_FLASH); // GLM_3_5_TURBO、GLM_4
         request.setStream(true);
-        request.setMessages(new ArrayList<ChatCompletionRequest.Prompt>() {
+        request.setMessages(new ArrayList<ChatCompletionCommonRequest.Prompt>() {
             private static final long serialVersionUID = -7988151926241837899L;
 
             {
@@ -251,20 +245,20 @@ public class ApiTest {
 //                        .build());
 
                 // content 对象格式
-                add(ChatCompletionRequest.Prompt.builder()
+                add(ChatCompletionCommonRequest.Prompt.builder()
                         .role(Role.user.getCode())
-                        .content(ChatCompletionRequest.Prompt.Content.builder()
-                                .type(ChatCompletionRequest.Prompt.Content.Type.text.getCode())
+                        .content(ChatCompletionCommonRequest.Prompt.Content.builder()
+                                .type(ChatCompletionCommonRequest.Prompt.Content.Type.text.getCode())
                                 .text("这是什么图片")
                                 .build())
                         .build());
 
                 // content 对象格式，上传图片；图片支持url、basde64
-                add(ChatCompletionRequest.Prompt.builder()
+                add(ChatCompletionCommonRequest.Prompt.builder()
                         .role(Role.user.getCode())
-                        .content(ChatCompletionRequest.Prompt.Content.builder()
-                                .type(ChatCompletionRequest.Prompt.Content.Type.image_url.getCode())
-                                .imageUrl(ChatCompletionRequest.Prompt.Content.ImageUrl.builder().url("https://bugstack.cn/images/article/project/chatgpt/chatgpt-extra-231011-01.png").build())
+                        .content(ChatCompletionCommonRequest.Prompt.Content.builder()
+                                .type(ChatCompletionCommonRequest.Prompt.Content.Type.image_url.getCode())
+                                .imageUrl(ChatCompletionCommonRequest.Prompt.Content.ImageUrl.builder().url("https://bugstack.cn/images/article/project/chatgpt/chatgpt-extra-231011-01.png").build())
                                 .build())
                         .build());
             }
@@ -306,13 +300,13 @@ public class ApiTest {
     @Test
     public void test_completions_future() throws Exception {
         // 入参；模型、请求信息
-        ChatCompletionRequest request = new ChatCompletionRequest();
-        request.setModel(Model.CHATGLM_TURBO); // chatGLM_6b_SSE、chatglm_lite、chatglm_lite_32k、chatglm_std、chatglm_pro
-        request.setPrompt(new ArrayList<ChatCompletionRequest.Prompt>() {
+        ChatCompletionCommonRequest request = new ChatCompletionCommonRequest();
+        request.setModel(Model.GLM_45_FLASH); // chatGLM_6b_SSE、chatglm_lite、chatglm_lite_32k、chatglm_std、chatglm_pro
+        request.setMessages(new ArrayList<ChatCompletionCommonRequest.Prompt>() {
             private static final long serialVersionUID = -7988151926241837899L;
 
             {
-                add(ChatCompletionRequest.Prompt.builder()
+                add(ChatCompletionCommonRequest.Prompt.builder()
                         .role(Role.user.getCode())
                         .content("1+1")
                         .build());
@@ -331,13 +325,13 @@ public class ApiTest {
     @Test
     public void test_completions_sync_01() throws Exception {
         // 入参；模型、请求信息
-        ChatCompletionRequest request = new ChatCompletionRequest();
-        request.setModel(Model.GLM_3_5_TURBO); // chatGLM_6b_SSE、chatglm_lite、chatglm_lite_32k、chatglm_std、chatglm_pro
-        request.setPrompt(new ArrayList<ChatCompletionRequest.Prompt>() {
+        ChatCompletionCommonRequest request = new ChatCompletionCommonRequest();
+        request.setModel(Model.GLM_45_FLASH); // chatGLM_6b_SSE、chatglm_lite、chatglm_lite_32k、chatglm_std、chatglm_pro
+        request.setMessages(new ArrayList<ChatCompletionCommonRequest.Prompt>() {
             private static final long serialVersionUID = -7988151926241837899L;
 
             {
-                add(ChatCompletionRequest.Prompt.builder()
+                add(ChatCompletionCommonRequest.Prompt.builder()
                         .role(Role.user.getCode())
                         .content("小傅哥是谁")
                         .build());
@@ -345,13 +339,13 @@ public class ApiTest {
         });
 
         // 24年1月发布的 glm-3-turbo、glm-4 支持函数、知识库、联网功能
-        request.setTools(new ArrayList<ChatCompletionRequest.Tool>() {
+        request.setTools(new ArrayList<ChatCompletionCommonRequest.Tool>() {
             private static final long serialVersionUID = -7988151926241837899L;
 
             {
-                add(ChatCompletionRequest.Tool.builder()
-                        .type(ChatCompletionRequest.Tool.Type.web_search)
-                        .webSearch(ChatCompletionRequest.Tool.WebSearch.builder().enable(true).searchQuery("小傅哥").build())
+                add(ChatCompletionCommonRequest.Tool.builder()
+                        .type(ChatCompletionCommonRequest.Tool.Type.web_search)
+                        .webSearch(ChatCompletionCommonRequest.Tool.WebSearch.builder().enable(true).searchQuery("小傅哥").build())
                         .build());
             }
         });
@@ -364,13 +358,13 @@ public class ApiTest {
     @Test
     public void test_completions_sync_02() throws Exception {
         // 入参；模型、请求信息
-        ChatCompletionRequest request = new ChatCompletionRequest();
-        request.setModel(Model.GLM_3_5_TURBO); // chatGLM_6b_SSE、chatglm_lite、chatglm_lite_32k、chatglm_std、chatglm_pro
-        request.setPrompt(new ArrayList<ChatCompletionRequest.Prompt>() {
+        ChatCompletionCommonRequest request = new ChatCompletionCommonRequest();
+        request.setModel(Model.GLM_45_FLASH); // chatGLM_6b_SSE、chatglm_lite、chatglm_lite_32k、chatglm_std、chatglm_pro
+        request.setMessages(new ArrayList<ChatCompletionCommonRequest.Prompt>() {
             private static final long serialVersionUID = -7988151926241837899L;
 
             {
-                add(ChatCompletionRequest.Prompt.builder()
+                add(ChatCompletionCommonRequest.Prompt.builder()
                         .role(Role.user.getCode())
                         .content("1+1")
                         .build());
@@ -397,10 +391,10 @@ public class ApiTest {
         // 1. 配置文件
         Configuration configuration = new Configuration();
         configuration.setApiHost("https://open.bigmodel.cn/");
-        configuration.setApiSecretKey("bb70cc6355ef46cdb890e7b5359cf9c2.qD9j4XV15Dwa1kD8");
+        configuration.setApiSecretKey_GLM("bb70cc6355ef46cdb890e7b5359cf9c2.qD9j4XV15Dwa1kD8");
 
         // 2. 获取Token
-        String token = BearerTokenUtils.getToken(configuration.getApiKey(), configuration.getApiSecret());
+        String token = BearerTokenUtils.getGLMToken(configuration.getApiKey(), configuration.getApiSecret());
         log.info("1. 在智谱Ai官网，申请 ApiSeretKey 配置到此测试类中，替换 setApiSecretKey 值。 https://open.bigmodel.cn/usercenter/apikeys");
         log.info("2. 运行 test_curl 获取 token：{}", token);
         log.info("3. 将获得的 token 值，复制到 curl.sh 中，填写到 Authorization: Bearer 后面");

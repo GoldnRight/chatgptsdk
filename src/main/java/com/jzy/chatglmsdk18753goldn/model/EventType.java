@@ -1,4 +1,4 @@
-package com.jzy.chatglmsdk18753goldn.domain.zhipu;
+package com.jzy.chatglmsdk18753goldn.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

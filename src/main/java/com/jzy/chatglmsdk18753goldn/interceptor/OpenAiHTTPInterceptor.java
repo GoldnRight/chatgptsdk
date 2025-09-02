@@ -30,7 +30,7 @@ public class OpenAiHTTPInterceptor implements Interceptor {
         // 2. 构建请求
         Request request = original.newBuilder()
                 .url(original.url())
-                .header("Authorization", "Bearer " + BearerTokenUtils.getToken(configuration.getApiKey(), configuration.getApiSecret()))
+                .header("Authorization", "Bearer " + configuration.getToken())
                 .header("Content-Type", Configuration.JSON_CONTENT_TYPE)
                 .header("User-Agent", Configuration.DEFAULT_USER_AGENT)
 //                .header("Accept", null != original.header("Accept") ? original.header("Accept") : Configuration.SSE_CONTENT_TYPE)

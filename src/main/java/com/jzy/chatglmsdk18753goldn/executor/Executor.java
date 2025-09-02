@@ -1,9 +1,9 @@
 package com.jzy.chatglmsdk18753goldn.executor;
 
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ChatCompletionRequest;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ChatCompletionSyncResponse;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ImageCompletionRequest;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ImageCompletionResponse;
+import com.jzy.chatglmsdk18753goldn.model.ChatCompletionCommonRequest;
+import com.jzy.chatglmsdk18753goldn.model.ChatCompletionSyncResponse;
+import com.jzy.chatglmsdk18753goldn.model.ImageCompletionRequest;
+import com.jzy.chatglmsdk18753goldn.model.ImageCompletionResponse;
 import okhttp3.sse.EventSource;
 import okhttp3.sse.EventSourceListener;
 
@@ -20,7 +20,7 @@ public interface Executor {
      * @return 应答结果
      * @throws Exception 异常
      */
-    EventSource completions(ChatCompletionRequest chatCompletionRequest, EventSourceListener eventSourceListener) throws Exception;
+    EventSource completions(ChatCompletionCommonRequest chatCompletionRequest, EventSourceListener eventSourceListener) throws Exception;
 
     /**
      * 问答模式，同步反馈 —— 用流式转化 Future
@@ -28,7 +28,7 @@ public interface Executor {
      * @param chatCompletionRequest 请求信息
      * @return 应答结果
      */
-    CompletableFuture<String> completions(ChatCompletionRequest chatCompletionRequest) throws InterruptedException;
+    CompletableFuture<String> completions(ChatCompletionCommonRequest chatCompletionRequest) throws InterruptedException;
 
     /**
      * 同步应答接口
@@ -37,7 +37,7 @@ public interface Executor {
      * @return ChatCompletionSyncResponse
      * @throws IOException 异常
      */
-    ChatCompletionSyncResponse completionsSync(ChatCompletionRequest chatCompletionRequest) throws Exception;
+    ChatCompletionSyncResponse completionsSync(ChatCompletionCommonRequest chatCompletionRequest) throws Exception;
 
     /**
      * 图片生成接口

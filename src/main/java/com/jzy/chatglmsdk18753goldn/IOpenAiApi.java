@@ -1,30 +1,23 @@
 package com.jzy.chatglmsdk18753goldn;
 
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.*;
+import com.jzy.chatglmsdk18753goldn.model.ImageCompletionRequest;
+import com.jzy.chatglmsdk18753goldn.model.ImageCompletionResponse;
 import io.reactivex.Single;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
-import retrofit2.http.Path;
 
 /**
  * @description OpenAi 接口，用于扩展通用类服务
  */
 public interface IOpenAiApi {
 
-    String v3_completions = "api/paas/v3/model-api/{model}/sse-invoke";
-    String v3_completions_sync = "api/paas/v3/model-api/{model}/invoke";
+    String GLM_v4 = "api/paas/v4/chat/completions";
 
-    @POST(v3_completions)
-    Single<ChatCompletionResponse> completions(@Path("model") String model, @Body ChatCompletionRequest chatCompletionRequest);
+    String GLM_cogview3 = "api/paas/v4/images/generations";
 
-    @POST(v3_completions_sync)
-    Single<ChatCompletionSyncResponse> completions(@Body ChatCompletionRequest chatCompletionRequest);
+    String Qwen_v1 = "compatible-mode/v1/chat/completions";
 
-    String v4 = "api/paas/v4/chat/completions";
-
-    String cogview3 = "api/paas/v4/images/generations";
-
-    @POST(cogview3)
+    @POST(GLM_cogview3)
     Single<ImageCompletionResponse> genImages(@Body ImageCompletionRequest imageCompletionRequest);
 
 }

@@ -1,10 +1,10 @@
 package com.jzy.chatglmsdk18753goldn.session.defaults;
 
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.Model;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ChatCompletionRequest;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ChatCompletionSyncResponse;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ImageCompletionRequest;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.chat.ImageCompletionResponse;
+import com.jzy.chatglmsdk18753goldn.model.Model;
+import com.jzy.chatglmsdk18753goldn.model.ChatCompletionCommonRequest;
+import com.jzy.chatglmsdk18753goldn.model.ChatCompletionSyncResponse;
+import com.jzy.chatglmsdk18753goldn.model.ImageCompletionRequest;
+import com.jzy.chatglmsdk18753goldn.model.ImageCompletionResponse;
 import com.jzy.chatglmsdk18753goldn.executor.Executor;
 import com.jzy.chatglmsdk18753goldn.session.Configuration;
 import com.jzy.chatglmsdk18753goldn.session.OpenAiSession;
@@ -29,21 +29,21 @@ public class DefaultOpenAiSession implements OpenAiSession {
         this.executorGroup = executorGroup;
     }
     @Override
-    public EventSource completions(ChatCompletionRequest chatCompletionRequest, EventSourceListener eventSourceListener) throws Exception {
+    public EventSource completions(ChatCompletionCommonRequest chatCompletionRequest, EventSourceListener eventSourceListener) throws Exception {
         Executor executor = executorGroup.get(chatCompletionRequest.getModel());
         if (null == executor) throw new RuntimeException(chatCompletionRequest.getModel() + " 模型执行器尚未实现！");
         return executor.completions(chatCompletionRequest, eventSourceListener);
     }
 
     @Override
-    public CompletableFuture<String> completions(ChatCompletionRequest chatCompletionRequest) throws Exception {
+    public CompletableFuture<String> completions(ChatCompletionCommonRequest chatCompletionRequest) throws Exception {
         Executor executor = executorGroup.get(chatCompletionRequest.getModel());
         if (null == executor) throw new RuntimeException(chatCompletionRequest.getModel() + " 模型执行器尚未实现！");
         return executor.completions(chatCompletionRequest);
     }
 
     @Override
-    public ChatCompletionSyncResponse completionsSync(ChatCompletionRequest chatCompletionRequest) throws Exception {
+    public ChatCompletionSyncResponse completionsSync(ChatCompletionCommonRequest chatCompletionRequest) throws Exception {
         Executor executor = executorGroup.get(chatCompletionRequest.getModel());
         if (null == executor) throw new RuntimeException(chatCompletionRequest.getModel() + " 模型执行器尚未实现！");
         return executor.completionsSync(chatCompletionRequest);

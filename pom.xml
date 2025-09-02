@@ -120,6 +120,12 @@
             <artifactId>zai-sdk</artifactId>
             <version>0.0.4</version>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/com.alibaba/dashscope-sdk-java -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>dashscope-sdk-java</artifactId>
+            <version>2.21.5</version>
+        </dependency>
     </dependencies>
 
     <build>

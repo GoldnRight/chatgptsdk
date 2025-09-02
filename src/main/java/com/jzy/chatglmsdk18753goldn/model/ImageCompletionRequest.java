@@ -1,9 +1,8 @@
-package com.jzy.chatglmsdk18753goldn.domain.zhipu.chat;
+package com.jzy.chatglmsdk18753goldn.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.jzy.chatglmsdk18753goldn.domain.zhipu.Model;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

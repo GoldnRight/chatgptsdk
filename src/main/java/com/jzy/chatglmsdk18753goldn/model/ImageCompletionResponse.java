@@ -1,4 +1,4 @@
-package com.jzy.chatglmsdk18753goldn.domain.zhipu.chat;
+package com.jzy.chatglmsdk18753goldn.model;
 
 import lombok.Data;
 

@@ -5,7 +5,7 @@ import ai.z.openapi.service.model.*;
 
 import java.util.Arrays;
 
-public class ZhipuTest {
+public class GLMTest {
     public static void main(String[] args) {
         // 初始化客户端
         ZhipuAiClient client = ZhipuAiClient.builder()
